@@ -1,0 +1,179 @@
+
+/* OVERALL PAGE */
+
+/* Style the entire page */
+body {
+  margin: 0; /* Remove default browser spacing */
+  background-color: #081333; /* Set the dark navy background */
+  color: #f5f6fa; /* Set the default text color to white */
+  font-family: Arial, sans-serif; /* Set the font style */
+}
+
+/* Set the minimum height of the React application */
+#root {
+  min-height: 100vh; /* Make the app at least the full screen height */
+}
+
+
+/* MAIN LAYOUT */
+
+main {
+  width: 100%; /* Use the available page width */
+  max-width: 1200px; /* Prevent the content from becoming too wide */
+  margin: 0 auto; /* Center the main content */
+  padding: 32px; /* Add space inside the main container */
+  box-sizing: border-box; /* Include padding in the element's total width */
+
+  display: grid; /* Use CSS Grid for the main layout */
+  grid-template-columns: 1fr auto; /* Create a flexible column and an automatic column */
+  align-items: center; /* Vertically align the heading and buttons */
+  gap: 24px; /* Add space between grid items */
+}
+
+
+/* HEADING */
+
+main h1 {
+  font-size: 28px; /* Set the heading size */
+  font-weight: bold; /* Make the heading bold */
+  text-align: left; /* Align the heading to the left */
+  margin: 0; /* Remove default heading margin */
+}
+
+
+/* FILTER BUTTONS */
+
+.filter-buttons {
+  display: flex; /* Place filter buttons in a row */
+  justify-content: flex-end; /* Align buttons to the right */
+  gap: 12px; /* Add space between buttons */
+  margin: 0; /* Remove default margin */
+}
+
+/* Style the filter buttons */
+.filter-buttons button {
+  padding: 10px 20px; /* Add space inside each button */
+  border: 1px solid #8995ad; /* Add a light border */
+  border-radius: 24px; /* Make the buttons rounded */
+  background: transparent; /* Keep the background transparent */
+  color: white; /* Make the button text white */
+  cursor: pointer; /* Show a pointer when hovering */
+  font-size: 14px; /* Set the button text size */
+}
+
+/* Change the button appearance when the mouse hovers over it */
+.filter-buttons button:hover {
+  background: #f26455; /* Change the background to coral */
+  border-color: #f26455; /* Change the border to coral */
+  color: white; /* Keep the text white */
+}
+
+
+/* EXTENSION GRID */
+
+.extensions-grid {
+  grid-column: 1 / -1; /* Make the grid span both main columns */
+  display: grid; /* Use CSS Grid for the extension cards */
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* Display three equal columns */
+  gap: 20px; /* Add space between cards */
+}
+
+
+/* EXTENSION CARDS */
+
+.extension-card {
+  background: #202b40; /* Set the card background color */
+  border: 1px solid #78839a; /* Add a border around each card */
+  border-radius: 18px; /* Round the card corners */
+  padding: 20px; /* Add space inside the card */
+  min-height: 120px; /* Set the minimum card height */
+
+  display: flex; /* Use Flexbox inside the card */
+  flex-direction: column; /* Stack card sections vertically */
+  justify-content: space-between; /* Space the header and actions apart */
+}
+
+
+/* CARD HEADER */
+
+.card-header {
+  display: flex; /* Place the logo and text side by side */
+  align-items: flex-start; /* Align items at the top */
+  gap: 12px; /* Add space between the logo and text */
+  text-align: left; /* Align text to the left */
+}
+
+/* Style the extension logos */
+.card-header img {
+  width: 52px; /* Set logo width */
+  height: 52px; /* Set logo height */
+  object-fit: contain; /* Keep the logo proportions */
+  flex-shrink: 0; /* Prevent the logo from shrinking */
+}
+
+/* Style extension names */
+.card-header h3 {
+  margin: 4px 0 5px; /* Set heading spacing */
+  font-size: 19px; /* Set extension name size */
+  text-align: left; /* Align the name to the left */
+}
+
+/* Style extension descriptions */
+.card-header p {
+  margin: 0; /* Remove default paragraph margin */
+  color: #e0e4ed; /* Set description text color */
+  font-size: 13px; /* Set description text size */
+  line-height: 1.4; /* Adjust spacing between text lines */
+  text-align: left; /* Align description to the left */
+}
+
+
+/* CARD BUTTONS AND TOGGLE */
+
+.card-actions {
+  display: flex; /* Place Remove and Toggle side by side */
+  justify-content: space-between; /* Push them to opposite sides */
+  align-items: center; /* Align them vertically */
+  margin-top: 24px; /* Add space above the buttons */
+}
+
+/* Style the Remove button */
+.card-actions > button {
+  padding: 9px 17px; /* Add space inside the button */
+  border: 1px solid #aab3c5; /* Add a light border */
+  border-radius: 24px; /* Make the button rounded */
+  background: transparent; /* Keep the background transparent */
+  color: white; /* Make the text white */
+  cursor: pointer; /* Show a pointer when hovering */
+  font-size: 14px; /* Set button text size */
+}
+
+/* Change the Remove button when the mouse hovers over it */
+.card-actions > button:hover {
+  background: #f26455; /* Make the button background coral */
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+  .extensions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 20px;
+  }
+
+  .extensions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-buttons {
+    flex-wrap: wrap;
+  }
+}
+
+
+
+/* App.css is where I styled my application. I used CSS Grid to create three columns for my extension cards, and Flexbox to position the logos, descriptions, buttons, and toggles. I customized the colors with a dark navy background, blue-gray cards, and coral accents. I also used hover effects on my filter buttons so they change color when someone moves their mouse over them. I kept my CSS organized into sections so it's easier to understand and maintain. */
