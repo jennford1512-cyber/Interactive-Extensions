@@ -77,7 +77,7 @@ function handleThemeChange() {
   // Display the application
   return (
     // Set up React Router for the application
-    <BrowserRouter>
+    <BrowserRouter basename="/Interactive-Extensions">
       <Routes>
 
         {/* Display the Home page when the user visits the main URL */}
