@@ -1,4 +1,4 @@
-
+import { useState } from "react";
 // Import the reusable Button component.
 // We use this component to create the Active, Inactive, and Show All buttons.
 import Button from "../Components/Button";
@@ -11,15 +11,44 @@ import Card from "../Components/Card";
 // Create the Home component.
 // The information and functions inside the curly braces are props
 // that are passed down from App.jsx.
-function Home({ extensions, filter, onFilterChange, onToggle, onRemove }) {
+function Home({ extensions, filter, onFilterChange, onToggle, onRemove, isDarkMode, onThemeChange, onAddExtension }) {
+// Store the information entered into the Add Extension form
+const [newName, setNewName] = useState("");
+const [newDescription, setNewDescription] = useState("");
+  const [newLogo, setNewLogo] = useState("");
+  
+// Add a new extension when the form is submitted
+function handleSubmit(event) {
+  event.preventDefault();
+
+  // Make sure all fields have information
+  if (!newName.trim() || !newDescription.trim() || !newLogo.trim()) {
+    return;
+  }
+
+  onAddExtension({
+    name: newName.trim(),
+    description: newDescription.trim(),
+    logo: newLogo.trim()
+  });
+
+  // Clear the form after adding the extension
+  setNewName("");
+  setNewDescription("");
+  setNewLogo("");
+}
 
   // Return the JSX that React will display on the webpage.
   return (
-    <main>
+    <main className={isDarkMode ? "dark-mode" : "light-mode"}>
 
       {/* Display the main heading at the top of the page */}
       <h1>Extensions List</h1>
 
+{/* Dark / Light Mode Button */}
+<button onClick={onThemeChange}>
+  {isDarkMode ? "☀️ Light Mode" : "🌙 Dark Mode"}
+</button>
 
       {/* FILTER BUTTONS
           This section contains the three buttons that let users

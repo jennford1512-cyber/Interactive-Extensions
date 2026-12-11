@@ -20,10 +20,18 @@ function App() {
   // Store which filter the user has selected
   const [filter, setFilter] = useState("All");
 
+// Store whether the website is using dark or light mode
+const [isDarkMode, setIsDarkMode] = useState(true);
+
   // Update the selected filter when the user clicks a filter button
   function handleFilterChange(selectedFilter) {
     setFilter(selectedFilter);
   }
+
+// Switch between dark mode and light mode
+function handleThemeChange() {
+  setIsDarkMode(currentMode => !currentMode);
+}
 
   // Filter extensions based on their active or inactive status
   function filterExtensions() {
@@ -83,10 +91,17 @@ function App() {
               // Pass the selected filter
               filter={filter}
 
+               // Pass the current theme to Home
+isDarkMode={isDarkMode}
+
+// Pass the function that switches themes
+onThemeChange={handleThemeChange}
+
               // Pass the functions that manage the extensions
               onFilterChange={handleFilterChange}
               onToggle={handleToggle}
               onRemove={handleRemove}
+             
             />
           }
         />
@@ -100,3 +115,9 @@ function App() {
 export default App;
 
 // App.jsx is basically the main control center of my application. This is where I manage my extension data and useState to keep track of the extensions and which filter the user selects. I created separate functions for filtering, toggling, and removing extensions. When someone clicks a toggle, I use map to find that extension by its ID and change its active status. When someone clicks Remove, I use filter to remove that extension from the array. I also use React Router because the assignment requires it, even though I only have one page. Finally, I pass my data and functions down to Home.jsx using props so the other components can use them.
+
+
+// One of my bonus features is Dark Mode and Light Mode. I wanted to give users the option to change the appearance of the website based on their preference.
+// I used the useState hook to keep track of which theme is currently selected. I created a state variable called isDarkMode, which starts as true, so the website opens in Dark Mode.
+// I also created a function called handleThemeChange. When the user clicks the theme button, the function updates the state and switches between Dark Mode and Light Mode.
+// I used a ternary operator to change the button's text depending on which theme is active. I also used conditional CSS classes to apply the correct styling.

@@ -2,11 +2,25 @@
 /* OVERALL PAGE */
 
 /* Style the entire page */
+/* Overall page - Dark Mode */
 body {
-  margin: 0; /* Remove default browser spacing */
-  background-color: #081333; /* Set the dark navy background */
-  color: #f5f6fa; /* Set the default text color to white */
-  font-family: Arial, sans-serif; /* Set the font style */
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--page-background);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Dark Mode Colors */
+:root {
+  --page-background: #081333;
+  --text-color: #f5f6fa;
+}
+
+/* Light Mode Colors */
+body:has(.light-mode) {
+  --page-background: #f5f6fa;
+  --text-color: #202b40;
 }
 
 /* Set the minimum height of the React application */
@@ -39,7 +53,10 @@ main h1 {
   text-align: left; /* Align the heading to the left */
   margin: 0; /* Remove default heading margin */
 }
-
+/* Light Mode Heading */
+main.light-mode h1 {
+  color: #202b40;
+}
 
 /* FILTER BUTTONS */
 
@@ -67,7 +84,11 @@ main h1 {
   border-color: #f26455; /* Change the border to coral */
   color: white; /* Keep the text white */
 }
-
+/* Light Mode - Filter Buttons */
+main.light-mode .filter-buttons button {
+  color: #202b40;
+  border-color: #8995ad;
+}
 
 /* EXTENSION GRID */
 
@@ -116,6 +137,10 @@ main h1 {
   margin: 4px 0 5px; /* Set heading spacing */
   font-size: 19px; /* Set extension name size */
   text-align: left; /* Align the name to the left */
+}
+/* Light Mode - Extension Card Titles */
+main.light-mode .card-header h3 {
+  color: #ffffff;
 }
 
 /* Style extension descriptions */
